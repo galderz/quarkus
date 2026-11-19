@@ -22,16 +22,72 @@ final class Target_org_wildfly_common_net_CidrAddress {
     }
 
     @Alias
-    @InjectAccessors(Inet4AnyCidrAccessor.class)
+    @InjectAccessors(WildflyCidrAddress4Accessor.class)
     public static CidrAddress INET4_ANY_CIDR;
 
     @Alias
-    @InjectAccessors(Inet6AnyCidrAccessor.class)
+    @InjectAccessors(WildflyCidrAddress6Accessor.class)
     public static CidrAddress INET6_ANY_CIDR;
 
     static class CidrAddressUtil {
         static Target_org_wildfly_common_net_CidrAddress newInstance(InetAddress networkAddress, int netmaskBits) {
             return Target_org_wildfly_common_net_CidrAddress.create(networkAddress, netmaskBits);
         }
+    }
+}
+
+class WildflyCidrAddress4Accessor {
+
+    private static volatile Target_org_wildfly_common_net_CidrAddress INET4_ANY_CIDR;
+
+    static Target_org_wildfly_common_net_CidrAddress get() {
+        Target_org_wildfly_common_net_CidrAddress result = INET4_ANY_CIDR;
+        if (result == null) {
+            result = initializeOnce();
+        }
+        return result;
+    }
+
+    static void set(Target_org_wildfly_common_net_CidrAddress value) {
+        // no-op: value is recomputed at runtime via get()
+    }
+
+    private static synchronized Target_org_wildfly_common_net_CidrAddress initializeOnce() {
+        Target_org_wildfly_common_net_CidrAddress result = INET4_ANY_CIDR;
+        if (result != null) {
+            return result;
+        }
+        result = Target_org_wildfly_common_net_CidrAddress.CidrAddressUtil.newInstance(
+                org.wildfly.common.net.Inet.INET4_ANY, 0);
+        INET4_ANY_CIDR = result;
+        return result;
+    }
+}
+
+class WildflyCidrAddress6Accessor {
+
+    private static volatile Target_org_wildfly_common_net_CidrAddress INET6_ANY_CIDR;
+
+    static Target_org_wildfly_common_net_CidrAddress get() {
+        Target_org_wildfly_common_net_CidrAddress result = INET6_ANY_CIDR;
+        if (result == null) {
+            result = initializeOnce();
+        }
+        return result;
+    }
+
+    static void set(Target_org_wildfly_common_net_CidrAddress value) {
+        // no-op: value is recomputed at runtime via get()
+    }
+
+    private static synchronized Target_org_wildfly_common_net_CidrAddress initializeOnce() {
+        Target_org_wildfly_common_net_CidrAddress result = INET6_ANY_CIDR;
+        if (result != null) {
+            return result;
+        }
+        result = Target_org_wildfly_common_net_CidrAddress.CidrAddressUtil.newInstance(
+                org.wildfly.common.net.Inet.INET6_ANY, 0);
+        INET6_ANY_CIDR = result;
+        return result;
     }
 }
